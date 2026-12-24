@@ -4,9 +4,11 @@ on:
   push:
     branches:
     - master
+    - ci/cron-field-tabs-v2
   pull_request:
     branches:
     - master
+    - ci/cron-field-tabs-v2
   workflow_dispatch:
 jobs:
   build:
@@ -23,3 +25,5 @@ jobs:
         global-json-file: global.json
     - name: Run tests
       run: dotnet test test/Test.csproj
+    - name: Build demo
+      run: dotnet build demo/Demo.csproj
